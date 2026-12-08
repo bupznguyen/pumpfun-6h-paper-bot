@@ -61,7 +61,10 @@ const MAX_RQ_SOL = 100;
 // less against the bot on entry and exit.
 // v9: V8 (best so far, -0.34 SOL dev) with a still smaller 0.03 SOL stake:
 // the smaller stake cut fees and price impact; test whether the trend holds.
-const STAKE_SOL = 0.03;
+// v10: V9 (best so far, -0.245 SOL dev) with a 0.02 SOL stake: the smaller
+// stake kept cutting the loss; 0.02 stays safely above the 0.01 SOL minimum
+// buy while shrinking fees and price impact further.
+const STAKE_SOL = 0.02;
 const MIN_BUY_SOL = 0.01;
 const BUY_SLIP_BPS = 1500;
 const TAKE_PROFIT = 0.25;
