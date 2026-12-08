@@ -59,7 +59,9 @@ const MAX_RQ_SOL = 100;
 // v8: V2 (best so far, -0.44 SOL dev) with a smaller 0.05 SOL stake: most V2
 // buys hit the 1%-of-reserve cap anyway, and a smaller stake moves the price
 // less against the bot on entry and exit.
-const STAKE_SOL = 0.05;
+// v9: V8 (best so far, -0.34 SOL dev) with a still smaller 0.03 SOL stake:
+// the smaller stake cut fees and price impact; test whether the trend holds.
+const STAKE_SOL = 0.03;
 const MIN_BUY_SOL = 0.01;
 const BUY_SLIP_BPS = 1500;
 const TAKE_PROFIT = 0.25;
