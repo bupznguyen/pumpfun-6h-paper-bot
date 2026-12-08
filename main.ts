@@ -59,11 +59,12 @@ const MAX_RQ_SOL = 100;
 const STAKE_SOL = 0.08;
 const MIN_BUY_SOL = 0.01;
 const BUY_SLIP_BPS = 1500;
-// v6: V2 (best so far, -0.44 SOL dev) with a wider stop-loss (-15%): tests
-// whether the -10% stop was cutting positions that would have recovered.
 const TAKE_PROFIT = 0.25;
-const STOP_LOSS = 0.15;
-const TRAIL_ARM = 0.08;
+const STOP_LOSS = 0.1;
+// v7: V2 (best so far, -0.44 SOL dev) with the trailing stop disabled: in
+// choppy bonding curves the trail turned +8% peaks into -8% exits on a 15%
+// pullback; TP +25% / SL -10% / time stop now own all exits.
+const TRAIL_ARM = 1000;
 const TRAIL = 0.15;
 const MAX_HOLD_SLOTS = 1500;
 const HOLD_IF_UP = 0.1;
