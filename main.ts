@@ -42,23 +42,28 @@ const LAMPORTS = 1e9;
 const CURVE_FEE = 0.0125; // protocol 95 bps + creator 30 bps on each side
 
 // --- tuned constants (flat region, not a dev-window point optimum) ---
+// v2: stricter, higher-conviction entries after v1 lost -0.80 SOL on dev at a
+// 29% win rate — momentum chasing buys local tops, so demand a stronger,
+// earlier move, skip coins that already ran >80% inside one window, and cut
+// losers faster (SL -10% vs -15%) with a tighter trailing stop.
 const WINDOW_SLOTS = 40;
-const MIN_AGE_SLOTS = 240;
-const MIN_NET_SOL = 0.4;
+const MIN_AGE_SLOTS = 500;
+const MIN_NET_SOL = 0.8;
 const MIN_BUYS = 4;
-const MIN_BUYERS = 4;
-const MIN_PRICE_UP = 0.06;
+const MIN_BUYERS = 6;
+const MIN_PRICE_UP = 0.1;
+const MAX_PRICE_UP = 0.8;
 const NEAR_HIGH = 0.94;
 const MIN_RQ_SOL = 1;
 const MAX_RQ_SOL = 100;
 const STAKE_SOL = 0.08;
 const MIN_BUY_SOL = 0.01;
 const BUY_SLIP_BPS = 1500;
-const TAKE_PROFIT = 0.3;
-const STOP_LOSS = 0.15;
-const TRAIL_ARM = 0.1;
-const TRAIL = 0.2;
-const MAX_HOLD_SLOTS = 2400;
+const TAKE_PROFIT = 0.25;
+const STOP_LOSS = 0.1;
+const TRAIL_ARM = 0.08;
+const TRAIL = 0.15;
+const MAX_HOLD_SLOTS = 1500;
 const HOLD_IF_UP = 0.1;
 const COOLDOWN_SLOTS = 150;
 const MAX_ENTRIES_PER_COIN = 2;
@@ -112,25 +117,6 @@ const tapeOf = (mint: Pubkey): Tape => {
   return t;
 };
 
-const priceOf = (state: BotState, mint: Pubkey, markVq: number | null, markVt: number | null): number => {
-  const curve = state.curves.get(mint);
-  if (curve === undefined) return 0;
-  const vq = markVq ?? Number(curve.virtual_quote_reserves);
-  const vt = markVt ?? Number(curve.virtual_token_reserves);
-  return vt > 0 ? vq / vt : 0;
-};
-
-/** Net recorded SOL (buys minus sells) over the last `w` slots. */
-const flow = (t: Tape, now: number, w: number): number => {
-  let net = 0;
-  for (let i = t.trades.length - 1; i >= 0; i--) {
-    const tr = t.trades[i]!;
-    if (tr.slot <= now - w) break;
-    net += tr.buy ? tr.sol : -tr.sol;
-  }
-  return net;
-};
-
 /** Entry signal on a curve's tape at slot `now`. */
 const entrySignal = (t: Tape, now: number, rqSol: number): boolean => {
   if (rqSol < MIN_RQ_SOL || rqSol > MAX_RQ_SOL) return false;
@@ -169,7 +155,7 @@ const entrySignal = (t: Tape, now: number, rqSol: number): boolean => {
   if (buySol - sellSol < MIN_NET_SOL) return false;
   if (startPrice <= 0) return false;
   const up = last / startPrice - 1;
-  if (up < MIN_PRICE_UP) return false;
+  if (up < MIN_PRICE_UP || up > MAX_PRICE_UP) return false;
   if (last < high * NEAR_HIGH) return false;
   if (netNew <= 0 || netNew < netOld) return false;
   return true;
