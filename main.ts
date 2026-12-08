@@ -23,11 +23,11 @@
 // never below the 0.01 SOL minimum buy.
 //
 // Exits (whole position, first trigger wins):
-//   - take profit at +20% over cost, stop loss at -8% over cost,
-//   - trailing stop: once the position's value peaks at +6% over cost, sell if
-//     it falls 12% from that peak,
-//   - time stop: sell after 900 slots held (~6 minutes) unless the position
-//     is up at least 6% (then the trailing stop owns it).
+//   - take profit at +25% over cost, stop loss at -15% over cost,
+//   - trailing stop: once the position's value peaks at +8% over cost, sell if
+//     it falls 15% from that peak,
+//   - time stop: sell after 1500 slots held (~10 minutes) unless the position
+//     is up at least 10% (then the trailing stop owns it).
 // A completed curve is closed by the replay itself.
 //
 // Guardrails: at most 5 open positions, at most 2.5 SOL of cost exposed at
@@ -58,12 +58,12 @@ const MAX_RQ_SOL = 50;
 const STAKE_SOL = 0.05;
 const MIN_BUY_SOL = 0.01;
 const BUY_SLIP_BPS = 1500;
-const TAKE_PROFIT = 0.2;
-const STOP_LOSS = 0.08;
-const TRAIL_ARM = 0.06;
-const TRAIL = 0.12;
-const MAX_HOLD_SLOTS = 900;
-const HOLD_IF_UP = 0.06;
+const TAKE_PROFIT = 0.25;
+const STOP_LOSS = 0.15;
+const TRAIL_ARM = 0.08;
+const TRAIL = 0.15;
+const MAX_HOLD_SLOTS = 1500;
+const HOLD_IF_UP = 0.1;
 const COOLDOWN_SLOTS = 150;
 const MAX_ENTRIES_PER_COIN = 2;
 const MAX_EXPOSURE_SOL = 2.5;
