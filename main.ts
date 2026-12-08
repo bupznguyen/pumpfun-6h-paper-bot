@@ -59,11 +59,10 @@ const MAX_RQ_SOL = 100;
 const STAKE_SOL = 0.08;
 const MIN_BUY_SOL = 0.01;
 const BUY_SLIP_BPS = 1500;
-// v5: V2 (best so far, -0.44 SOL dev) with a wider take-profit (+40%): the dev
-// window's fat tail (12% of coins exceed 3x their first-trade price) is where a
-// momentum bot's profit must come from; +25% was cutting runners too early.
-const TAKE_PROFIT = 0.4;
-const STOP_LOSS = 0.1;
+// v6: V2 (best so far, -0.44 SOL dev) with a wider stop-loss (-15%): tests
+// whether the -10% stop was cutting positions that would have recovered.
+const TAKE_PROFIT = 0.25;
+const STOP_LOSS = 0.15;
 const TRAIL_ARM = 0.08;
 const TRAIL = 0.15;
 const MAX_HOLD_SLOTS = 1500;
